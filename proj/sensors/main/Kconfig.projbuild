@@ -22,20 +22,31 @@ menu "Example Configuration"
         default "mqtts://test.mosquitto.org:8883" if EXAMPLE_CERT_VALIDATE_MOSQUITTO_CA
         help
             URI to the MQTT broker.
-            When using the example broker the port must be set to 8883 if testing
-            embedded certificate
 
     config EXAMPLE_BROKER_CERTIFICATE_OVERRIDE
         string "Broker certificate override (PEM body)"
         default ""
         help
-            Optional: override server certificate by embedding a PEM constructed
-            from this base64 body. Leave empty to use the certificate bundle or the
-            embedded Mosquitto CA. Provide only the base64 payload without the
-            BEGIN/END markers.
+            Optional: override server certificate.
 
     config EXAMPLE_BROKER_CERTIFICATE_OVERRIDDEN
         bool
         default y if EXAMPLE_BROKER_CERTIFICATE_OVERRIDE != ""
+
+endmenu
+
+menu "MQTT Configuration"
+
+    config MQTT_BROKER_USERNAME
+        string "MQTT Username"
+        default "user"
+        help
+            Username for MQTT broker authentication.
+
+    config MQTT_BROKER_PASSWORD
+        string "MQTT Password"
+        default "password"
+        help
+            Password for MQTT broker authentication.
 
 endmenu
