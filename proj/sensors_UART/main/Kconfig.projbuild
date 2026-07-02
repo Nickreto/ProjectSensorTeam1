@@ -1,0 +1,31 @@
+menu "Sensors Configuration"
+
+    config SENSOR_SIMULATION_MODE
+        bool "Simulation mode (без реального железа)"
+        default n
+        help
+            Если включено - датчики не опрашиваются по реальным пинам,
+            а возвращают сгенерированные значения. Удобно для отладки
+            на ноутбуке без подключённого железа.
+
+    config SENSOR_PIN_TRIG
+        int "HC-SR04 TRIG pin"
+        default 40
+
+    config SENSOR_PIN_ECHO
+        int "HC-SR04 ECHO pin"
+        default 41
+
+    config SENSOR_PIN_OW
+        int "DS18B20 1-Wire pin"
+        default 14
+
+    config SENSOR_I2C_SDA
+        int "BH1750 I2C SDA pin"
+        default 8
+
+    config SENSOR_I2C_SCL
+        int "BH1750 I2C SCL pin"
+        default 7
+
+endmenu

@@ -1,0 +1,2 @@
+source /home/nick/Projects/sensors_UART/build/bootloader/gdbinit/symbols
+source /home/nick/Projects/sensors_UART/build/bootloader/gdbinit/connect
